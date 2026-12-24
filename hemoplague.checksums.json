@@ -1,0 +1,10 @@
+{
+  "HemoplagueExample": {
+    "source": "e52334893d13fa6b224a86a9b395d9386872e9c0b458f0ec746d237eb2ec1fa7",
+    "files": {
+      "HemoplagueExample-aarch64-linux-gnu-e52334893d13fa6b.nif": "be536a73c3aea9b9d7914d054b4a49993a26db7f2eff00351ef71ef5ce87d826",
+      "HemoplagueExample-aarch64-macos-e52334893d13fa6b.nif": "a73805e027873b988b288cdd49b0f39562a66e0a5aa02973f22cab31dda03e8c",
+      "HemoplagueExample-x86_64-linux-gnu-e52334893d13fa6b.nif": "e3b42938445911eb168f671634ef3af5f3036d32477c2b2991b55dc8c3a3d9ad"
+    }
+  }
+}
