@@ -1,0 +1,3 @@
+%{
+  "hemoplague": {:git, "https://github.com/c2bw/hemoplague.git", "96685bd5d776b0516a1c7f7f023c559eb18d7344", []},
+}

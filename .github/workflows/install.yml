@@ -1,0 +1,36 @@
+# Installs the package like a user does: there is no Blood, and on Linux no C compiler either.
+name: Install
+
+on:
+  push:
+    branches: [main]
+    paths: [hemoplague.checksums.json, .github/workflows/install.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        image: ['elixir:1.17.3-otp-27-slim', 'elixir:1.18.4-otp-27-slim']
+    runs-on: ${{ matrix.os }}
+    container: ${{ matrix.image }}
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq git ca-certificates
+      - uses: actions/checkout@v4
+      - run: '! command -v blood && ! command -v cc && ! command -v gcc && ! command -v clang'
+      - run: mix local.hex --force && mix deps.get --check-locked
+      - run: mix test
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install elixir && mix local.hex --force
+      - run: '! command -v blood'
+      - run: mix deps.get --check-locked
+      - run: mix test

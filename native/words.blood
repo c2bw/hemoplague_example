@@ -1,0 +1,21 @@
+namespace words
+
+/// Counts words. The counts live in Blood's memory.
+pub struct Counter { priv counts: Map<str, u64> }
+
+pub fn new() -> Counter { Counter { counts: Map.new<str, u64>() } }
+
+/// Adds the words of a text, which are separated by spaces and line breaks.
+pub fn add(mut counter: Counter, text: str) {
+    for line in text.split("\n") {
+        for word in line.split(" ") {
+            if word.len() > 0 { counter.counts.insert(word.clone(), (counter.counts.get(word) ?? 0) + 1) }
+        }
+    }
+}
+
+/// How often a word came up.
+pub fn count(counter: Counter, word: str) -> u64 { counter.counts.get(word) ?? 0 }
+
+/// All counts.
+pub fn counts(counter: Counter) -> view Map<str, u64> { counter.counts }

@@ -1,0 +1,59 @@
+# Builds the libraries for each system when a version is tagged, and puts them on its release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+env:
+  BLOOD_VERSION: 0.0.22
+
+jobs:
+  linux:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    # Debian 12. A library does not run on a glibc older than the one it was built with.
+    container: elixir:1.17.3-otp-27
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Clang and Blood
+        run: |
+          apt-get update -qq && apt-get install -y -qq clang-16
+          ln -s /usr/bin/clang-16 /usr/local/bin/clang
+          curl -fsSLO "https://github.com/anomalyco/blood/raw/v$BLOOD_VERSION/tools/install/install.sh"
+          sh install.sh --version "$BLOOD_VERSION" && rm install.sh
+      - run: mix local.hex --force && mix deps.get --check-locked
+      - run: mix hemoplague.precompile --output precompiled
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.os }}", path: precompiled }
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install elixir && mix local.hex --force
+      - name: Install Blood
+        run: |
+          curl -fsSLO "https://github.com/anomalyco/blood/raw/v$BLOOD_VERSION/tools/install/install.sh"
+          sh install.sh --version "$BLOOD_VERSION" && rm install.sh
+      - run: mix deps.get --check-locked
+      - run: mix hemoplague.precompile --output precompiled
+      - uses: actions/upload-artifact@v4
+        with: { name: macos, path: precompiled }
+
+  release:
+    needs: [linux, macos]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: precompiled, merge-multiple: true }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" precompiled/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes "Precompiled libraries."
