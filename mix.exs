@@ -16,7 +16,7 @@ defmodule HemoplagueExample.MixProject do
         files:
           ~w(lib native hemoplague.checksums.json mix.exs README.md LICENSE LICENSE-Blood NOTICES-Blood.md UNICODE-LICENSE-Blood.txt)
       ],
-      deps: [{:hemoplague, github: "c2bw/hemoplague"}]
+      deps: [{:hemoplague, "~> 0.1.0"}]
     ]
   end
 

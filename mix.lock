@@ -1,3 +1,3 @@
 %{
-  "hemoplague": {:git, "https://github.com/c2bw/hemoplague.git", "96685bd5d776b0516a1c7f7f023c559eb18d7344", []},
+  "hemoplague": {:hex, :hemoplague, "0.1.0", "8230766462f1d7980a23360ce427f42c4ee31c596e42836cd1ad24320e9fb2a7", [:mix], [], "hexpm", "de59d6c4dbdb158f2058aabe42608571c085fd08a30da3a6fd7780e923812411"},
 }
