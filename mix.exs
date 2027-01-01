@@ -6,7 +6,7 @@ defmodule HemoplagueExample.MixProject do
   def project do
     [
       app: :hemoplague_example,
-      version: "0.1.0",
+      version: "0.1.1",
       elixir: "~> 1.17",
       description: "An example of a package with precompiled Blood code",
       source_url: @source_url,
@@ -16,7 +16,7 @@ defmodule HemoplagueExample.MixProject do
         files:
           ~w(lib native hemoplague.checksums.json mix.exs README.md LICENSE LICENSE-Blood NOTICES-Blood.md UNICODE-LICENSE-Blood.txt)
       ],
-      deps: [{:hemoplague, "~> 0.1.0"}]
+      deps: [{:hemoplague, "~> 0.1.6"}]
     ]
   end
 

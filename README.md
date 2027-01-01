@@ -7,7 +7,7 @@ An example of an Elixir package with native code in [Blood](https://blood-lang.o
 - `hemoplague.checksums.json` holds their digests. It is written after the release:
 
   ```sh
-  gh release download v0.1.0 --dir precompiled
+  gh release download v0.1.1 --dir precompiled
   mix hemoplague.precompile --checksums precompiled
   ```
 
