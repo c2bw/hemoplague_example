@@ -2,9 +2,9 @@
   "HemoplagueExample": {
     "source": "e52334893d13fa6b224a86a9b395d9386872e9c0b458f0ec746d237eb2ec1fa7",
     "files": {
-      "HemoplagueExample-aarch64-linux-gnu-e52334893d13fa6b.nif": "be536a73c3aea9b9d7914d054b4a49993a26db7f2eff00351ef71ef5ce87d826",
-      "HemoplagueExample-aarch64-macos-e52334893d13fa6b.nif": "a73805e027873b988b288cdd49b0f39562a66e0a5aa02973f22cab31dda03e8c",
-      "HemoplagueExample-x86_64-linux-gnu-e52334893d13fa6b.nif": "e3b42938445911eb168f671634ef3af5f3036d32477c2b2991b55dc8c3a3d9ad"
+      "HemoplagueExample-aarch64-linux-gnu-e52334893d13fa6b.nif": "c141bfbe0ccc7243834c0b82789d19ae634dda2e0861abea06a1c599277ea359",
+      "HemoplagueExample-aarch64-macos-e52334893d13fa6b.nif": "65181e8b8c94848713e5c2245f117ca7bb016acc6519bc67cffe96f45aa0ba10",
+      "HemoplagueExample-x86_64-linux-gnu-e52334893d13fa6b.nif": "94f68bf417881bdc4cafcfc8ee7b7f99ad9d85b6992046c7319b6c4b6436a5eb"
     }
   }
 }
